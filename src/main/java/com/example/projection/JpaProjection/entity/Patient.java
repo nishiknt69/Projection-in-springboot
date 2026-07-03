@@ -9,6 +9,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.repository.cdi.Eager;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @ToString
@@ -32,4 +34,11 @@ public class Patient {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @OneToOne
+    @JoinColumn(name= "patient_insurance", unique = true) // owning side
+    private Insurance insurance;
+
+    @OneToMany(mappedBy = "patient") // inverse side
+    private Set<Appointment> appointment = new HashSet<>();
 }
