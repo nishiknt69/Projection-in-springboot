@@ -1,11 +1,10 @@
 package com.example.projection.JpaProjection.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.Fetch;
 
 import javax.print.Doc;
 import java.time.LocalDateTime;
@@ -15,6 +14,8 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@ToString
 public class Appointment {
 
     @Id
@@ -27,11 +28,15 @@ public class Appointment {
     @Column(length = 500)
     private String reason;
 
-    @ManyToOne // owning side
+    @ManyToOne// owning side
     @JoinColumn(nullable = false)
+//    @ToString.Exclude
+//    @JsonIgnore
     private Patient patient;
 
-    @ManyToOne // owning side
+    @ManyToOne(fetch = FetchType.LAZY) // owning side
     @JoinColumn(nullable = false)
+//    @ToString.Exclude
+//    @JsonIgnore
     private Doctor doctor;
 }

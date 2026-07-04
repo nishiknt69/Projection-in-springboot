@@ -12,3 +12,17 @@ VALUES
 ('Sneha Reddy', 'FEMALE', '1993-06-22', 'sneha.reddy@example.com', 'O_POSITIVE', NOW()),
 ('Arjun Malhotra', 'MALE', '1997-01-14', 'arjun.malhotra@example.com', 'A_POSITIVE', NOW()),
 ('Priya Joshi', 'FEMALE', '1994-10-08', 'priya.joshi@example.com', 'B_POSITIVE', NOW());
+
+INSERT INTO doctor
+(name, specialization, email)
+VALUES
+('Dr. Rakesh Mehta', 'Cardiology', 'rakesh.mehta@example.com'),
+('Dr. Priya Sharma', 'Neurology', 'priya.sharma@example.com'),
+('Dr. Amit Verma', 'Orthopedics', 'amit.verma@example.com'),
+('Dr. Neha Kapoor', 'Pediatrics', 'neha.kapoor@example.com'),
+('Dr. Sandeep Gupta', 'Dermatology', 'sandeep.gupta@example.com'),
+('Dr. Kavita Joshi', 'Gynecology', 'kavita.joshi@example.com'),
+('Dr. Rohit Singh', 'General Medicine', 'rohit.singh@example.com'),
+('Dr. Anjali Nair', 'Ophthalmology', 'anjali.nair@example.com'),
+('Dr. Vivek Kumar', 'ENT', 'vivek.kumar@example.com'),
+('Dr. Meera Iyer', 'Psychiatry', 'meera.iyer@example.com');
